@@ -1,0 +1,54 @@
+# Segredos e credenciais
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa
+id_ed25519
+**/secrets
+**/secrets/
+**/credentials
+**/credentials/
+**/*token*
+**/*senha*
+**/*password*
+**/*secret*
+
+# Editor e sistema
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Dependências e construção
+node_modules/
+dist/
+build/
+bin/
+obj/
+
+# Temporários, cópias e dados locais/exportados
+*.log
+*.tmp
+*.bak
+*.swp
+backups/
+backup/
+exports/
+export/
+*.csv
+*.jsonl
+*.sqlite
+*.db
+*.zip
+
+# Material interno que não faz parte do site publicado
+/agentes/
+/guia-design.md

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F7F6F1" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#171A17" media="(prefers-color-scheme: dark)">
+    <meta name="description" content="Controle pessoal de valores a receber.">
+    <title>Controle de devedores</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("sw.js").catch((error) => {
+            console.error("Não foi possível registrar o service worker.", error);
+          });
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <h1>Controle de devedores</h1>
+        <button class="button button-quiet theme-button" id="theme-toggle" type="button" aria-label="Alternar modo de cor">
+          Modo escuro
+        </button>
+      </header>
+
+      <section class="summary" aria-label="Resumo financeiro">
+        <div class="summary-primary">
+          <p class="eyebrow">Total a receber</p>
+          <p class="summary-amount money" id="total-pending" aria-live="polite">R$ 0,00</p>
+        </div>
+        <div class="summary-secondary">
+          <p class="eyebrow">Total recebido</p>
+          <p class="received-amount money" id="total-paid" aria-live="polite">R$ 0,00</p>
+        </div>
+      </section>
+
+      <section class="records-section" aria-labelledby="records-title">
+        <div class="section-heading">
+          <h2 id="records-title">Registros</h2>
+          <button class="button button-primary" id="new-record" type="button">Novo registro</button>
+        </div>
+
+        <div class="list-controls">
+          <label class="search-label" for="search-records">Buscar por nome</label>
+          <input id="search-records" class="text-input search-input" type="search" autocomplete="off" placeholder="Nome do devedor">
+        </div>
+
+        <div class="filters" role="group" aria-label="Filtrar registros">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">Todos</button>
+          <button class="filter-button" type="button" data-filter="pending" aria-pressed="false">Pendentes</button>
+          <button class="filter-button" type="button" data-filter="paid" aria-pressed="false">Pagos</button>
+        </div>
+
+        <p class="notice" id="app-notice" role="alert" hidden></p>
+        <ul class="record-list" id="record-list" aria-label="Lista de devedores"></ul>
+      </section>
+    </main>
+
+    <dialog class="record-dialog" id="record-dialog" aria-labelledby="dialog-title">
+      <form class="record-form" id="record-form" novalidate>
+        <div class="dialog-heading">
+          <h2 id="dialog-title">Novo registro</h2>
+          <button class="button button-quiet dialog-close" id="close-dialog" type="button">Fechar</button>
+        </div>
+
+        <div class="form-field">
+          <label for="record-name">Nome</label>
+          <input class="text-input" id="record-name" name="name" type="text" maxlength="100" autocomplete="name" required aria-describedby="name-error">
+          <span class="field-error" id="name-error" hidden></span>
+        </div>
+
+        <div class="form-field">
+          <label for="record-amount">Valor</label>
+          <input class="text-input money-input" id="record-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" required aria-describedby="amount-error">
+          <span class="field-error" id="amount-error" hidden></span>
+        </div>
+
+        <div class="form-field">
+          <label for="record-due-date">Vencimento</label>
+          <input class="text-input" id="record-due-date" name="dueDate" type="date" required aria-describedby="due-date-error">
+          <span class="field-error" id="due-date-error" hidden></span>
+        </div>
+
+        <div class="form-field">
+          <label for="record-notes">Observação <span class="optional-label">(opcional)</span></label>
+          <textarea class="text-input notes-input" id="record-notes" name="notes" maxlength="500" rows="3"></textarea>
+        </div>
+
+        <div class="dialog-actions">
+          <button class="button button-quiet" id="cancel-dialog" type="button">Cancelar</button>
+          <button class="button button-primary" type="submit">Salvar registro</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
